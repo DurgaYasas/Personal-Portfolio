@@ -330,10 +330,6 @@ export function CaseStudyArticle({
             <div className={styles.stickyContents}>
               <span className="eyebrow">IN THIS CASE STUDY</span>
               <nav aria-label="Case study contents">{contents}</nav>
-              <Link href="/#work" className={styles.contentsBack}>
-                <ArrowLeft size={13} />
-                Back to All Projects
-              </Link>
             </div>
           </aside>
           <article className={styles.article} aria-label={article.title}>
