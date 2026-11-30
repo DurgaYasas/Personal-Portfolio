@@ -1123,6 +1123,64 @@ p {
   color: var(--muted);
   font-size: 10px;
 }
+.contact-details {
+  width: min(100%, 760px);
+  margin: 0 auto 65px;
+}
+.contact-methods {
+  display: grid;
+  gap: 20px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 104px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface-raised);
+  transition: border-color 150ms, background-color 150ms;
+}
+.contact-card:hover {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+.contact-card-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 15px;
+  background: var(--accent-soft);
+  color: var(--accent-secondary);
+}
+.contact-card-copy { display: grid; gap: 5px; min-width: 0; }
+.contact-card-label { color: var(--muted); font-size: 14px; line-height: 1.5; }
+.contact-card-value { color: var(--ink); font-size: 18px; font-weight: 650; line-height: 1.5; overflow-wrap: anywhere; }
+.contact-resume {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 56px;
+  margin-top: 24px;
+  padding: 14px 20px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--action-bg);
+  color: var(--action-ink);
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.6;
+}
+a.contact-resume:hover { background: var(--action-hover); }
+.contact-resume:disabled { cursor: not-allowed; opacity: 0.55; }
 .footer-bottom {
   border-top: 1px solid var(--line);
   padding-block: 27px;
@@ -2001,6 +2059,12 @@ p {
   .contact-links p {
     font-size: 9px;
   }
+  .contact-details { margin-bottom: 38px; }
+  .contact-methods { gap: 16px; }
+  .contact-card { min-height: 90px; padding: 16px; gap: 14px; }
+  .contact-card-icon { width: 44px; height: 44px; border-radius: 12px; }
+  .contact-card-label { font-size: 12px; }
+  .contact-card-value { font-size: 15px; }
   .footer-bottom {
     flex-wrap: wrap;
     gap: 23px;

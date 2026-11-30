@@ -33,6 +33,7 @@ No environment variables, API keys, or external services are required. Do not ru
 - `components/hero.tsx` and `components/hero.module.css`: the centered hero based on the supplied reference, using the shared dark theme.
 - Hero sizing is scoped to `components/hero.module.css`: the heading scales from `2.25rem` up to `5.5rem` (36–88px at the default root size), with a compact portrait and larger supporting copy, actions, and statistics. Actions wrap on narrow screens and metrics keep three equal columns. Edit `.title` to tune the headline size; the mobile override adjusts its spacing and line height.
 - `data/profile.ts`: approved hero copy, statistics, portrait, and resume link.
+- `data/contact.ts`: owner-supplied email, phone, LinkedIn, Behance, and Dribbble details used in the shared footer contact cards. The footer resume button uses `profile.resumeUrl`, like the hero.
 - `data/about.ts`: reference-supplied career entries, achievements, and skill percentages.
 - `data/practice.ts`: screenshot-supplied AI spotlight copy, five sprint steps/timings, and eleven tool self-ratings across four groups.
 - `components/ai-innovation.tsx`, `toolkit.tsx`, and `practice-sections.module.css`: the two sections after Skills & Expertise, using the shared dark theme and reduced-motion-aware reveal/hover behavior.
@@ -154,7 +155,7 @@ Journey maps are semantic tables with labeled, keyboard-scrollable regions and s
 
 Flow nodes are HTML headings and lists, with native SVG connectors rendered from the edge data. Both incoming branches retain their convergence at date selection. On narrow screens, the same nodes reflow into cards with explicit next-step anchor links; desktop screen readers receive the same branch relationships as text. The three original figure IDs remain valid anchors, and the source PNGs are retained for reference. The components render without JavaScript, introduce no new animation or dependencies, and inherit the portfolio's shared text colors.
 
-GitHub is linked using the supplied repository owner's public profile; confirm the preferred contact destination before publication. A resume PDF and email address have not been supplied.
+The complex challenge section includes the owner's supplied contact details as linked cards. Email and phone use `mailto:` and `tel:` links; social profiles open in a new tab. A resume PDF has not been supplied, so the hero and footer resume buttons remain disabled until `profile.resumeUrl` is configured.
 
 Motion respects the operating system's reduced-motion preference. Navigation supports keyboard focus, a skip link, and an Escape-dismissable mobile menu. Decorative mockups are hidden from assistive technology.
 
