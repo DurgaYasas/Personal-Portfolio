@@ -216,7 +216,8 @@ p {
 .project-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: 30px;
+  row-gap: 80px;
+  column-gap: 30px;
 }
 .featured-case {
   grid-column: 1 / -1;
@@ -1525,7 +1526,7 @@ p {
     width: calc(100% - 64px);
   }
   .project-grid {
-    gap: 22px;
+    column-gap: 22px;
   }
   .dashboard {
     top: 25%;
@@ -1780,7 +1781,6 @@ p {
   }
   .project-grid {
     grid-template-columns: 1fr;
-    gap: 38px;
   }
   .project-visual {
     aspect-ratio: 1.25;
