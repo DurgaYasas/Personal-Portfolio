@@ -44,7 +44,7 @@
     min-height: 275px;
   }
   .artwork {
-    object-position: 73% center;
+    object-position: center;
   }
   .screenFrame {
     border-width: 4px;

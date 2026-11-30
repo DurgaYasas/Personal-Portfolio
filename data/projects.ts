@@ -50,10 +50,10 @@ export const projects: Project[] = [
     thumbnail: {
       variant: "illustration",
       image: {
-        src: "/images/thumbnails/pickme-search.png",
-        alt: "Illustrative food-search screens showing grouped outlet and dish results",
-        width: 1935,
-        height: 813,
+        src: "/images/thumbnails/pickme-search-collage.png",
+        alt: "Illustrative phone collage based on the PickMe wireframes, showing search suggestions and outlet, cuisine, and dish results on a golden background",
+        width: 1672,
+        height: 941,
       },
     },
   },
@@ -69,10 +69,10 @@ export const projects: Project[] = [
     thumbnail: {
       variant: "illustration",
       image: {
-        src: "/images/thumbnails/table-payments.png",
-        alt: "Illustrative restaurant payment screens with a QR code, bill splitting and tipping options",
-        width: 1938,
-        height: 811,
+        src: "/images/thumbnails/table-payments-collage.png",
+        alt: "Illustrative phone collage based on the restaurant payment wireframes, showing bill review, split choices, tipping, and payment confirmation on a violet background",
+        width: 1672,
+        height: 941,
       },
     },
     cover: {
