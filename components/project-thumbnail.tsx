@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { ProjectThumbnailConfig } from "@/data/projects";
 import styles from "./project-thumbnail.module.css";
 
-// Home-page artwork is separate from each article's original imagery and cover.
+// Home-page artwork is also reused in each article's title cover.
 export function ProjectThumbnail({
   thumbnail,
 }: {

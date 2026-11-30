@@ -149,12 +149,51 @@
 .detail .searchMark {
   width: 22%;
 }
+.hasArtwork {
+  aspect-ratio: 2.35;
+  min-height: 340px;
+}
+.hasArtwork::before {
+  right: 44%;
+  z-index: 2;
+}
+.hasArtwork::after {
+  right: 44%;
+}
+.hasArtwork .topline,
+.hasArtwork .composition,
+.hasArtwork .bottomline {
+  width: calc(56% - 34px);
+}
+.hasArtwork .topline > span:last-child {
+  padding-right: 0;
+}
+.hasArtwork .title {
+  font-size: clamp(30px, 4.4vw, 62px);
+}
+.hasArtwork.longTitle .title {
+  font-size: clamp(28px, 3.6vw, 51px);
+}
+.artworkPanel {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 44%;
+  overflow: hidden;
+  background: var(--surface-raised);
+}
+.artworkImage {
+  object-fit: cover;
+  object-position: center;
+}
 @media (min-width: 761px) and (max-width: 1100px) {
   .cover {
     aspect-ratio: auto;
     min-height: 360px;
   }
   .detail {
+    aspect-ratio: auto;
+  }
+  .hasArtwork {
     aspect-ratio: auto;
   }
 }
@@ -197,5 +236,34 @@
   .bottomline > svg {
     width: 17px;
     height: 17px;
+  }
+  .hasArtwork {
+    aspect-ratio: auto;
+    min-height: 0;
+  }
+  .hasArtwork::before {
+    display: none;
+  }
+  .hasArtwork::after {
+    right: 0;
+    z-index: 0;
+  }
+  .hasArtwork .topline,
+  .hasArtwork .composition,
+  .hasArtwork .bottomline {
+    width: 100%;
+  }
+  .hasArtwork .title,
+  .hasArtwork.longTitle .title {
+    font-size: clamp(28px, 7.2vw, 44px);
+  }
+  .artworkPanel {
+    position: relative;
+    flex-shrink: 0;
+    width: calc(100% + 48px);
+    aspect-ratio: 1.6;
+    margin: 24px -24px -24px;
+    border-top: 1px solid var(--line);
+    z-index: 1;
   }
 }

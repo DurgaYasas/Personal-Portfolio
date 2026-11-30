@@ -302,7 +302,7 @@ export function CaseStudyArticle({
           </Reveal>
           <Reveal>
             <div className={styles.cover}>
-              {article.heroImage ? (
+              {article.heroImage && !project.thumbnail ? (
                 <Image
                   className={styles.figureImage}
                   src={article.heroImage.src}
@@ -317,6 +317,7 @@ export function CaseStudyArticle({
                   title={article.title}
                   tags={article.tags}
                   cover={project.cover}
+                  artwork={project.thumbnail?.image}
                   detail
                 />
               )}

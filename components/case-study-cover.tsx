@@ -1,21 +1,25 @@
 import { ArrowUpRight, CreditCard, Route, Search } from "lucide-react";
 import { Fragment } from "react";
+import Image from "next/image";
 import type { ProjectCover } from "@/data/projects";
+import type { CaseStudyImage } from "@/data/case-studies/types";
 import styles from "./case-study-cover.module.css";
 
-// Typographic thumbnail only. Original project imagery will be supplied later.
+// The title treatment shares each project's thumbnail artwork when supplied.
 export function CaseStudyCover({
   title,
   tags,
   cover,
   upcoming = false,
   detail = false,
+  artwork,
 }: {
   title: string;
   tags: string[];
   cover?: ProjectCover;
   upcoming?: boolean;
   detail?: boolean;
+  artwork?: CaseStudyImage;
 }) {
   const [lead, ...rest] = title.split(" ");
   const titleLines = cover?.titleLines ?? [lead, rest.join(" ")];
@@ -24,7 +28,9 @@ export function CaseStudyCover({
   ];
   return (
     <div
-      className={`${styles.cover} ${detail ? styles.detail : ""} ${title.length > 36 ? styles.longTitle : ""}`}
+      className={`${styles.cover} ${detail ? styles.detail : ""} ${title.length > 36 ? styles.longTitle : ""} ${artwork ? styles.hasArtwork : ""}`}
+      data-case-study-cover
+      data-cover-artwork={artwork?.src}
       aria-hidden="true"
     >
       <div className={styles.topline}>
@@ -40,11 +46,11 @@ export function CaseStudyCover({
             ))}
           </div>
         </div>
-        <div className={styles.searchMark}>
+        {!artwork && <div className={styles.searchMark}>
           <Icon strokeWidth={1} />
           <span className={styles.orbit} />
           <span className={styles.orbitOuter} />
-        </div>
+        </div>}
       </div>
       <div className={styles.bottomline}>
         <span>
@@ -57,6 +63,17 @@ export function CaseStudyCover({
         </span>
         <ArrowUpRight size={22} strokeWidth={1.2} />
       </div>
+      {artwork && (
+        <div className={styles.artworkPanel}>
+          <Image
+            src={artwork.src}
+            alt=""
+            fill
+            sizes="(max-width: 760px) 100vw, 600px"
+            className={styles.artworkImage}
+          />
+        </div>
+      )}
     </div>
   );
 }

@@ -91,12 +91,12 @@ export const projects: Project[] = [
     tags: ingeniiFleetTracker.tags,
     article: ingeniiFleetTracker,
     thumbnail: {
-      variant: "interface",
+      variant: "illustration",
       image: {
-        src: "/images/ingenii-fleet-tracker/cover.png",
-        alt: "Original Ingenii fleet tracking interface with vehicle lists, location maps and tracking widgets",
-        width: 1920,
-        height: 1048,
+        src: "/images/thumbnails/ingenii-fleet-collage.png",
+        alt: "Illustrative tablet collage based on the Ingenii fleet screens, showing live maps, vehicle lists, tracking widgets, and filters on a teal background",
+        width: 1672,
+        height: 941,
       },
     },
     cover: {
