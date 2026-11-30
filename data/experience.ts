@@ -2,7 +2,7 @@ export type ExperienceProject = {
   id: string;
   name: string;
   brand: string;
-  description: string;
+  description?: string;
   href?: string;
   logo?: { src: string; alt: string; width?: number; height?: number };
 };
@@ -19,8 +19,8 @@ export type ExperienceCountry = {
 };
 
 // Country/project assignments use supplied career and case-study content only.
-// Nex Scheduler's Singapore assignment and these original logos were supplied by
-// the owner. USA projects still await confirmation.
+// Kast's Singapore assignment, project names, and brand marks are owner-supplied.
+// USA projects still await confirmation.
 export const experienceCountries: ExperienceCountry[] = [
   {
     id: "sri-lanka",
@@ -57,15 +57,14 @@ export const experienceCountries: ExperienceCountry[] = [
     labelPosition: "southEast",
     projects: [
       {
-        id: "nex-scheduler",
-        name: "Nex Scheduler",
-        brand: "Nex Scheduler",
-        description: "Project work on Nex Scheduler in Singapore.",
+        id: "kast",
+        name: "Kast",
+        brand: "Kast",
         logo: {
-          src: "/images/logos/nex-scheduler.png",
-          alt: "Nex Scheduler",
-          width: 392,
-          height: 59,
+          src: "/images/logos/kast.png",
+          alt: "Kast",
+          width: 1254,
+          height: 1254,
         },
       },
     ],

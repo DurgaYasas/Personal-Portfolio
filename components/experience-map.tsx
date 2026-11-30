@@ -204,7 +204,7 @@ export function ExperienceMap({
               {selected.projects.map((project) => (
                 <li key={project.id} className={styles.project}>
                   <h4>{project.name}</h4>
-                  <p>{project.description}</p>
+                  {project.description && <p>{project.description}</p>}
                   {project.href && (
                     <Link href={project.href} className={styles.projectLink}>
                       View case study{" "}
