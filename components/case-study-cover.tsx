@@ -5,7 +5,7 @@ import type { ProjectCover } from "@/data/projects";
 import type { CaseStudyImage } from "@/data/case-studies/types";
 import styles from "./case-study-cover.module.css";
 
-// The title treatment shares each project's thumbnail artwork when supplied.
+// Supplied artwork fills the cover without added titles or labels.
 export function CaseStudyCover({
   title,
   tags,
@@ -21,6 +21,25 @@ export function CaseStudyCover({
   detail?: boolean;
   artwork?: CaseStudyImage;
 }) {
+  if (artwork) {
+    return (
+      <div
+        className={`${styles.cover} ${styles.artworkCover}`}
+        data-case-study-cover
+        data-cover-artwork={artwork.src}
+        aria-hidden="true"
+      >
+        <Image
+          src={artwork.src}
+          alt=""
+          fill
+          sizes="(max-width: 760px) 100vw, 1320px"
+          className={styles.artworkImage}
+        />
+      </div>
+    );
+  }
+
   const [lead, ...rest] = title.split(" ");
   const titleLines = cover?.titleLines ?? [lead, rest.join(" ")];
   const Icon = { search: Search, payment: CreditCard, fleet: Route }[
@@ -28,9 +47,8 @@ export function CaseStudyCover({
   ];
   return (
     <div
-      className={`${styles.cover} ${detail ? styles.detail : ""} ${title.length > 36 ? styles.longTitle : ""} ${artwork ? styles.hasArtwork : ""}`}
+      className={`${styles.cover} ${detail ? styles.detail : ""} ${title.length > 36 ? styles.longTitle : ""}`}
       data-case-study-cover
-      data-cover-artwork={artwork?.src}
       aria-hidden="true"
     >
       <div className={styles.topline}>
@@ -46,11 +64,11 @@ export function CaseStudyCover({
             ))}
           </div>
         </div>
-        {!artwork && <div className={styles.searchMark}>
+        <div className={styles.searchMark}>
           <Icon strokeWidth={1} />
           <span className={styles.orbit} />
           <span className={styles.orbitOuter} />
-        </div>}
+        </div>
       </div>
       <div className={styles.bottomline}>
         <span>
@@ -63,17 +81,6 @@ export function CaseStudyCover({
         </span>
         <ArrowUpRight size={22} strokeWidth={1.2} />
       </div>
-      {artwork && (
-        <div className={styles.artworkPanel}>
-          <Image
-            src={artwork.src}
-            alt=""
-            fill
-            sizes="(max-width: 760px) 100vw, 600px"
-            className={styles.artworkImage}
-          />
-        </div>
-      )}
     </div>
   );
 }
