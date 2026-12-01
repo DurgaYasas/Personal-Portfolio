@@ -1,4 +1,5 @@
 import type { SourceCaseStudy } from "./types";
+import { paymentScreenShowcases } from "./payment-screen-showcases";
 
 // Transcribed from the supplied Carbonmade HTML export. Preserve the source wording.
 // Research tables and wireframe boards were supplied separately.
@@ -308,6 +309,7 @@ export const seamlessPaymentExperience: SourceCaseStudy = {
         {
           type: "figure",
           id: "qr-code-scan",
+          presentation: paymentScreenShowcases["qr-code-scan"],
           showFullSizeLink: true,
           image: {
             src: "/images/seamless-payment-experience-at-the-table/qr-code-scan.png",
@@ -332,6 +334,7 @@ export const seamlessPaymentExperience: SourceCaseStudy = {
         {
           type: "figure",
           id: "pay-the-bill-entirely",
+          presentation: paymentScreenShowcases["pay-the-bill-entirely"],
           showFullSizeLink: true,
           image: {
             src: "/images/seamless-payment-experience-at-the-table/pay-the-bill-entirely.png",
@@ -350,6 +353,7 @@ export const seamlessPaymentExperience: SourceCaseStudy = {
         {
           type: "figure",
           id: "item-split",
+          presentation: paymentScreenShowcases["item-split"],
           showFullSizeLink: true,
           image: {
             src: "/images/seamless-payment-experience-at-the-table/item-split.png",
@@ -372,6 +376,7 @@ export const seamlessPaymentExperience: SourceCaseStudy = {
         {
           type: "figure",
           id: "equal-split",
+          presentation: paymentScreenShowcases["equal-split"],
           showFullSizeLink: true,
           image: {
             src: "/images/seamless-payment-experience-at-the-table/equal-split.png",
@@ -394,6 +399,7 @@ export const seamlessPaymentExperience: SourceCaseStudy = {
         {
           type: "figure",
           id: "custom-split",
+          presentation: paymentScreenShowcases["custom-split"],
           showFullSizeLink: true,
           image: {
             src: "/images/seamless-payment-experience-at-the-table/custom-split.png",
@@ -421,6 +427,7 @@ export const seamlessPaymentExperience: SourceCaseStudy = {
             {
               type: "figure",
               id: "shared-link-equal-split",
+              presentation: paymentScreenShowcases["shared-link-equal-split"],
               showFullSizeLink: true,
               image: {
                 src: "/images/seamless-payment-experience-at-the-table/shared-link-equal-split.png",
@@ -444,6 +451,7 @@ export const seamlessPaymentExperience: SourceCaseStudy = {
             {
               type: "figure",
               id: "shared-link-item-split",
+              presentation: paymentScreenShowcases["shared-link-item-split"],
               showFullSizeLink: true,
               image: {
                 src: "/images/seamless-payment-experience-at-the-table/shared-link-item-split.png",
@@ -463,6 +471,7 @@ export const seamlessPaymentExperience: SourceCaseStudy = {
             {
               type: "figure",
               id: "shared-link-custom-split",
+              presentation: paymentScreenShowcases["shared-link-custom-split"],
               showFullSizeLink: true,
               image: {
                 src: "/images/seamless-payment-experience-at-the-table/shared-link-custom-split.png",
@@ -482,6 +491,7 @@ export const seamlessPaymentExperience: SourceCaseStudy = {
             {
               type: "figure",
               id: "adding-tips",
+              presentation: paymentScreenShowcases["adding-tips"],
               showFullSizeLink: true,
               image: {
                 src: "/images/seamless-payment-experience-at-the-table/adding-tips.png",
@@ -543,6 +553,7 @@ export const seamlessPaymentExperience: SourceCaseStudy = {
         {
           type: "figure",
           id: "failure-states",
+          presentation: paymentScreenShowcases["failure-states"],
           showFullSizeLink: true,
           image: {
             src: "/images/seamless-payment-experience-at-the-table/failure-states.png",
@@ -590,6 +601,7 @@ export const seamlessPaymentExperience: SourceCaseStudy = {
         {
           type: "figure",
           id: "merchant-table-status",
+          presentation: paymentScreenShowcases["merchant-table-status"],
           showFullSizeLink: true,
           image: {
             src: "/images/seamless-payment-experience-at-the-table/merchant-table-status.png",

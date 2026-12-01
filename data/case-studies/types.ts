@@ -7,12 +7,15 @@ export type CaseStudyImage = {
 };
 
 export type ScreenShowcasePresentation = {
-  layout?: "comparison" | "detail" | "sequence" | "branch";
+  layout?: "comparison" | "detail" | "sequence" | "branch" | "walkthrough" | "gallery";
   connectorLabel?: string;
   panels: {
     id: string;
     title: string;
     frame: "phone" | "component";
+    description?: string;
+    scrollable?: boolean;
+    transition?: string;
     crop: { x: number; y: number; width: number; height: number };
     annotationMasks?: { x: number; y: number; width: number; height: number; color?: string }[];
     notes?: { title: string; text: string; anchor?: number }[];

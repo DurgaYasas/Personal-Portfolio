@@ -43,35 +43,47 @@ function ShowcasePanel({ panel, image, index }: { panel: Panel; image: CaseStudy
       <div className={styles.visual}>
         <div className={panel.frame === "phone" ? styles.phone : styles.component} data-frame={panel.frame}>
           {panel.frame === "phone" && <span className={styles.speaker} aria-hidden="true" />}
-          <div className={styles.viewport} data-screen-viewport style={{ aspectRatio: `${crop.width} / ${crop.height}` }}>
-            <Image
-              className={styles.source}
-              src={image.src}
-              alt={`PickMe ${panel.title.toLowerCase()} ${panel.frame === "phone" ? "screen" : "component"}`}
-              width={image.width}
-              height={image.height}
-              sizes="(max-width: 760px) 1200px, 1920px"
-              style={{
-                width: `${image.width / crop.width * 100}%`,
-                left: `${-crop.x / crop.width * 100}%`,
-                top: `${-crop.y / crop.height * 100}%`,
-              }}
-            />
-            {panel.annotationMasks?.map((mask, i) => (
-              <span key={i} aria-hidden="true" className={styles.annotationMask} style={{
-                left: `${(mask.x - crop.x) / crop.width * 100}%`,
-                top: `${(mask.y - crop.y) / crop.height * 100}%`,
-                width: `${mask.width / crop.width * 100}%`,
-                height: `${mask.height / crop.height * 100}%`,
-                backgroundColor: mask.color ?? "#fff",
-              }} />
-            ))}
+          <div
+            className={`${styles.viewport} ${panel.scrollable ? styles.scrollViewport : ""}`}
+            data-screen-viewport
+            style={{ aspectRatio: panel.scrollable ? "390 / 844" : `${crop.width} / ${crop.height}` }}
+            tabIndex={panel.scrollable ? 0 : undefined}
+            role={panel.scrollable ? "region" : undefined}
+            aria-label={panel.scrollable ? `${panel.title} — scroll to view the full screen` : undefined}
+          >
+            <div className={styles.screenContent} style={{ aspectRatio: `${crop.width} / ${crop.height}` }}>
+              <Image
+                className={styles.source}
+                src={image.src}
+                alt={`${panel.title} ${panel.frame === "phone" ? "screen" : "component"}`}
+                width={image.width}
+                height={image.height}
+                sizes="(max-width: 760px) 1200px, 1920px"
+                unoptimized={image.width > 2000}
+                style={{
+                  width: `${image.width / crop.width * 100}%`,
+                  left: `${-crop.x / crop.width * 100}%`,
+                  top: `${-crop.y / crop.height * 100}%`,
+                }}
+              />
+              {panel.annotationMasks?.map((mask, i) => (
+                <span key={i} aria-hidden="true" className={styles.annotationMask} style={{
+                  left: `${(mask.x - crop.x) / crop.width * 100}%`,
+                  top: `${(mask.y - crop.y) / crop.height * 100}%`,
+                  width: `${mask.width / crop.width * 100}%`,
+                  height: `${mask.height / crop.height * 100}%`,
+                  backgroundColor: mask.color ?? "#fff",
+                }} />
+              ))}
+            </div>
           </div>
           {panel.frame === "phone" && <span className={styles.homeIndicator} aria-hidden="true" />}
         </div>
       </div>
       <div className={styles.caption}>
         <p className={styles.panelTitle}><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>{panel.title}</p>
+        {panel.description && <p className={styles.panelDescription}>{panel.description}</p>}
+        {panel.scrollable && <p className={styles.scrollHint}>Scroll inside the phone to explore the full screen.</p>}
         {panel.notes && (
           <ul className={styles.notes}>
             {panel.notes.map((note, i) => (
@@ -101,6 +113,25 @@ function SequenceConnector({ label }: { label?: string }) {
 
 export function ScreenShowcase({ id, image, presentation }: { id: string; image: CaseStudyImage; presentation: ScreenShowcasePresentation }) {
   const { panels, layout = "comparison" } = presentation;
+  if (layout === "walkthrough" || layout === "gallery") {
+    return (
+      <div className={`${styles.showcase} ${styles.walkthrough}`} data-showcase={layout}>
+        <ol className={styles.walkthroughList} aria-label={layout === "walkthrough" ? "Screen flow" : "Screen examples"}>
+          {panels.map((panel, i) => (
+            <li key={panel.id} className={styles.walkthroughStep}>
+              <ShowcasePanel panel={panel} image={image} index={i} />
+              {layout === "walkthrough" && i < panels.length - 1 && (
+                <div className={styles.flowTransition}>
+                  <svg viewBox="0 0 28 56" aria-hidden="true"><circle cx="14" cy="4" r="3" /><path d="M14 9V49m-5-5 5 5 5-5" /></svg>
+                  <span>{panel.transition ?? "Continue"}</span>
+                </div>
+              )}
+            </li>
+          ))}
+        </ol>
+      </div>
+    );
+  }
   if (layout === "branch") {
     return (
       <div className={`${styles.showcase} ${styles.branch}`} data-showcase="branch">
