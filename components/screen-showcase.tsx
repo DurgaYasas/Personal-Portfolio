@@ -116,19 +116,22 @@ export function ScreenShowcase({ id, image, presentation }: { id: string; image:
   if (layout === "walkthrough" || layout === "gallery") {
     return (
       <div className={`${styles.showcase} ${styles.walkthrough}`} data-showcase={layout}>
+        <p className={styles.flowHint}><ArrowRight size={16} aria-hidden="true" />Swipe or scroll to explore the screens.</p>
+        <div className={styles.horizontalViewport} role="region" aria-label={`${id.replaceAll("-", " ")} screens — scroll horizontally`} tabIndex={0}>
         <ol className={styles.walkthroughList} aria-label={layout === "walkthrough" ? "Screen flow" : "Screen examples"}>
           {panels.map((panel, i) => (
             <li key={panel.id} className={styles.walkthroughStep}>
               <ShowcasePanel panel={panel} image={image} index={i} />
               {layout === "walkthrough" && i < panels.length - 1 && (
                 <div className={styles.flowTransition}>
-                  <svg viewBox="0 0 28 56" aria-hidden="true"><circle cx="14" cy="4" r="3" /><path d="M14 9V49m-5-5 5 5 5-5" /></svg>
+                  <svg viewBox="0 0 56 28" aria-hidden="true"><circle cx="4" cy="14" r="3" /><path d="M9 14H49m-5-5 5 5-5 5" /></svg>
                   <span>{panel.transition ?? "Continue"}</span>
                 </div>
               )}
             </li>
           ))}
         </ol>
+        </div>
       </div>
     );
   }
