@@ -117,8 +117,16 @@
 .branchLines path { fill: none; stroke: currentColor; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .branchLines circle { fill: var(--accent); }
 .mobileBranch { display: none; }
-.flowHint { display: flex; align-items: center; gap: 8px; margin: 0 0 20px; color: var(--text-body); font-size: 12px; line-height: 1.7; }
+.flowHeader { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.flowHint { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--text-body); font-size: 12px; line-height: 1.7; }
 .flowHint svg { flex-shrink: 0; color: var(--accent-secondary); }
+.scrollControls { display: flex; gap: 8px; margin-left: auto; }
+.scrollControls button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--accent-line); border-radius: 50%; background: var(--accent-soft); color: var(--accent-secondary); cursor: pointer; }
+.scrollControls button:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-raised); }
+.scrollControls button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.scrollControls button:disabled { opacity: 0.35; cursor: default; }
+.scrollIndicator { position: relative; height: 6px; margin-bottom: 20px; overflow: hidden; border-radius: 20px; background: var(--line); }
+.scrollIndicator > span { position: absolute; top: 0; bottom: 0; border-radius: inherit; background: var(--accent); }
 .horizontalViewport { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: 4px; scrollbar-color: var(--muted) var(--surface-raised); scrollbar-width: auto; }
 .horizontalViewport:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; border-radius: 4px; }
 .walkthroughList { display: flex; align-items: stretch; gap: 72px; list-style: none; padding: 8px 4px 22px; margin: 0; }

@@ -1,4 +1,4 @@
-import { ArrowRight, GitBranch, MoveHorizontal } from "lucide-react";
+import { ArrowRight, GitBranch } from "lucide-react";
 import type { FlowDiagramPresentation } from "@/data/case-studies/types";
 import styles from "./flow-diagram.module.css";
 
@@ -24,44 +24,46 @@ export function FlowDiagram({ id, caption, diagram }: { id: string; caption: str
   return (
     <div className={styles.diagram} data-flow-diagram={id}>
       <div className={styles.toolbar}>
-        <p id={`${id}-diagram-hint`} className={styles.hint}><MoveHorizontal size={16} aria-hidden="true" />Swipe or scroll to follow the flow.</p>
+        <p className={styles.hint}>Flow overview</p>
         <ul className={styles.legend} aria-label="Diagram key">
           <li><span className={styles.actionKey} aria-hidden="true" />Action</li>
           <li><GitBranch size={13} aria-hidden="true" />Decision</li>
           <li><span className={styles.terminalKey} aria-hidden="true" />Start / End</li>
         </ul>
       </div>
-      <div className={styles.scroll} role="region" aria-label={caption} aria-describedby={`${id}-diagram-hint`} tabIndex={0}>
-        <div className={styles.canvas} style={{ width: diagram.width, height: diagram.height }}>
-          {diagram.stages.map((stage, i) => (
-            <div key={stage.title} className={styles.stage} style={{ left: stage.x, width: stage.width }} aria-hidden="true">
-              <p><span>{String(i + 1).padStart(2, "0")}</span>{stage.title}</p>
-            </div>
-          ))}
-          <svg className={styles.connectors} width={diagram.width} height={diagram.height} viewBox={`0 0 ${diagram.width} ${diagram.height}`} aria-hidden="true">
-            <defs>{["default", "Yes", "No"].map((tone) => (
-              <marker key={tone} id={`${id}-arrow-${tone}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-                <path className={styles.arrowHead} data-tone={tone} d="M2 1L9 5L2 9" />
-              </marker>
-            ))}</defs>
-            {diagram.edges.map((edge) => (
-              <path key={`${edge.from}-${edge.to}`} data-flow-from={edge.from} data-flow-to={edge.to} data-tone={edge.label ?? "default"} d={connectorPath(edge.points)} markerEnd={`url(#${id}-arrow-${edge.label ?? "default"})`} />
+      <svg className={styles.fitCanvas} viewBox={`0 0 ${diagram.width} ${diagram.height}`} role="group" aria-label={caption}>
+        <foreignObject width={diagram.width} height={diagram.height}>
+          <div className={styles.canvas} style={{ width: diagram.width, height: diagram.height }}>
+            {diagram.stages.map((stage, i) => (
+              <div key={stage.title} className={styles.stage} style={{ left: stage.x, width: stage.width }} aria-hidden="true">
+                <p><span>{String(i + 1).padStart(2, "0")}</span>{stage.title}</p>
+              </div>
             ))}
-          </svg>
-          <ol className={styles.nodes} aria-label="Flow steps">
-            {diagram.nodes.map((node) => (
-              <li key={node.id} id={`${id}-node-${node.id}`} className={styles.node} data-flow-node={node.id} data-kind={node.kind} tabIndex={-1} style={{ left: node.x, top: node.y, width: node.width, height: node.height }}>
-                {node.kind === "decision" && <span className={styles.decisionLabel}><GitBranch size={12} aria-hidden="true" />Decision</span>}
-                <span className={styles.nodeTitle}>{node.title}</span>
-                <span className="sr-only">{destinations(node.id).map((edge) => `${edge.label ? `${edge.label}: ` : "Next: "}${nodes.get(edge.to)!.title}.`).join(" ") || "End of flow."}</span>
-              </li>
+            <svg className={styles.connectors} width={diagram.width} height={diagram.height} viewBox={`0 0 ${diagram.width} ${diagram.height}`} aria-hidden="true">
+              <defs>{["default", "Yes", "No"].map((tone) => (
+                <marker key={tone} id={`${id}-arrow-${tone}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path className={styles.arrowHead} data-tone={tone} d="M2 1L9 5L2 9" />
+                </marker>
+              ))}</defs>
+              {diagram.edges.map((edge) => (
+                <path key={`${edge.from}-${edge.to}`} data-flow-from={edge.from} data-flow-to={edge.to} data-tone={edge.label ?? "default"} d={connectorPath(edge.points)} markerEnd={`url(#${id}-arrow-${edge.label ?? "default"})`} />
+              ))}
+            </svg>
+            <ol className={styles.nodes} aria-label="Flow steps">
+              {diagram.nodes.map((node) => (
+                <li key={node.id} id={`${id}-node-${node.id}`} className={styles.node} data-flow-node={node.id} data-kind={node.kind} tabIndex={-1} style={{ left: node.x, top: node.y, width: node.width, height: node.height }}>
+                  {node.kind === "decision" && <span className={styles.decisionLabel}><GitBranch size={12} aria-hidden="true" />Decision</span>}
+                  <span className={styles.nodeTitle}>{node.title}</span>
+                  <span className="sr-only">{destinations(node.id).map((edge) => `${edge.label ? `${edge.label}: ` : "Next: "}${nodes.get(edge.to)!.title}.`).join(" ") || "End of flow."}</span>
+                </li>
+              ))}
+            </ol>
+            {diagram.edges.filter((edge) => edge.label && edge.labelPosition).map((edge) => (
+              <span key={`${edge.from}-${edge.to}-label`} className={styles.edgeLabel} data-tone={edge.label} style={{ left: edge.labelPosition![0], top: edge.labelPosition![1] }} aria-hidden="true">{edge.label}</span>
             ))}
-          </ol>
-          {diagram.edges.filter((edge) => edge.label && edge.labelPosition).map((edge) => (
-            <span key={`${edge.from}-${edge.to}-label`} className={styles.edgeLabel} data-tone={edge.label} style={{ left: edge.labelPosition![0], top: edge.labelPosition![1] }} aria-hidden="true">{edge.label}</span>
-          ))}
-        </div>
-      </div>
+          </div>
+        </foreignObject>
+      </svg>
       <details className={styles.outline}>
         <summary>Read flow as steps</summary>
         <ol>{diagram.nodes.map((node) => (

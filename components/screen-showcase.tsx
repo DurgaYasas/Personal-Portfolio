@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { ArrowDown, ArrowLeft, ArrowRight, MoveHorizontal } from "lucide-react";
 import type { CaseStudyImage, ScreenShowcasePresentation } from "@/data/case-studies/types";
 import styles from "./screen-showcase.module.css";
 
@@ -111,27 +111,86 @@ function SequenceConnector({ label }: { label?: string }) {
   );
 }
 
+function ScrollableScreens({ id, children }: { id: string; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [scroll, setScroll] = useState({ overflow: false, previous: false, next: false, width: 100, left: 0 });
+  const update = useCallback(() => {
+    const viewport = ref.current;
+    if (!viewport) return;
+    const maximum = viewport.scrollWidth - viewport.clientWidth;
+    const next = {
+      overflow: maximum > 2,
+      previous: viewport.scrollLeft > 2,
+      next: viewport.scrollLeft < maximum - 2,
+      width: viewport.clientWidth / viewport.scrollWidth * 100,
+      left: viewport.scrollLeft / viewport.scrollWidth * 100,
+    };
+    setScroll((previous) => Object.keys(next).every((key) => previous[key as keyof typeof next] === next[key as keyof typeof next]) ? previous : next);
+  }, []);
+  useEffect(() => {
+    const viewport = ref.current;
+    if (!viewport) return;
+    let frame = 0;
+    const schedule = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    };
+    const observer = new ResizeObserver(schedule);
+    observer.observe(viewport);
+    if (viewport.firstElementChild) observer.observe(viewport.firstElementChild);
+    viewport.addEventListener("scroll", schedule, { passive: true });
+    schedule();
+    return () => {
+      observer.disconnect();
+      viewport.removeEventListener("scroll", schedule);
+      cancelAnimationFrame(frame);
+    };
+  }, [update]);
+  const move = (direction: number) => {
+    const viewport = ref.current;
+    const list = viewport?.firstElementChild;
+    if (!viewport || !list) return;
+    const gap = Number.parseFloat(getComputedStyle(list).columnGap) || 0;
+    const distance = (list.firstElementChild?.getBoundingClientRect().width ?? viewport.clientWidth) + gap;
+    viewport.scrollBy({ left: direction * distance, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
+  return (
+    <>
+      <div className={styles.flowHeader}>
+        <p id={`${id}-scroll-hint`} className={styles.flowHint}><MoveHorizontal size={18} aria-hidden="true" />Swipe or scroll horizontally to explore.</p>
+        {scroll.overflow && <div className={styles.scrollControls} role="group" aria-label="Wireframe navigation">
+          <button type="button" onClick={() => move(-1)} disabled={!scroll.previous} aria-label="Scroll to previous screens" aria-controls={`${id}-screens`}><ArrowLeft size={18} aria-hidden="true" /></button>
+          <button type="button" onClick={() => move(1)} disabled={!scroll.next} aria-label="Scroll to next screens" aria-controls={`${id}-screens`}><ArrowRight size={18} aria-hidden="true" /></button>
+        </div>}
+      </div>
+      {scroll.overflow && <div className={styles.scrollIndicator} aria-hidden="true"><span style={{ width: `${scroll.width}%`, left: `${scroll.left}%` }} /></div>}
+      <div ref={ref} id={`${id}-screens`} className={styles.horizontalViewport} role="region" aria-label={`${id.replaceAll("-", " ")} screens — scroll horizontally`} aria-describedby={`${id}-scroll-hint`} tabIndex={0}>
+        {children}
+      </div>
+    </>
+  );
+}
+
 export function ScreenShowcase({ id, image, presentation }: { id: string; image: CaseStudyImage; presentation: ScreenShowcasePresentation }) {
   const { panels, layout = "comparison" } = presentation;
   if (layout === "walkthrough" || layout === "gallery") {
     return (
       <div className={`${styles.showcase} ${styles.walkthrough}`} data-showcase={layout}>
-        <p className={styles.flowHint}><ArrowRight size={16} aria-hidden="true" />Swipe or scroll to explore the screens.</p>
-        <div className={styles.horizontalViewport} role="region" aria-label={`${id.replaceAll("-", " ")} screens — scroll horizontally`} tabIndex={0}>
-        <ol className={styles.walkthroughList} aria-label={layout === "walkthrough" ? "Screen flow" : "Screen examples"}>
-          {panels.map((panel, i) => (
-            <li key={panel.id} className={styles.walkthroughStep}>
-              <ShowcasePanel panel={panel} image={image} index={i} />
-              {layout === "walkthrough" && i < panels.length - 1 && (
-                <div className={styles.flowTransition}>
-                  <svg viewBox="0 0 56 28" aria-hidden="true"><circle cx="4" cy="14" r="3" /><path d="M9 14H49m-5-5 5 5-5 5" /></svg>
-                  <span>{panel.transition ?? "Continue"}</span>
-                </div>
-              )}
-            </li>
-          ))}
-        </ol>
-        </div>
+        <ScrollableScreens id={id}>
+          <ol className={styles.walkthroughList} aria-label={layout === "walkthrough" ? "Screen flow" : "Screen examples"}>
+            {panels.map((panel, i) => (
+              <li key={panel.id} className={styles.walkthroughStep}>
+                <ShowcasePanel panel={panel} image={image} index={i} />
+                {layout === "walkthrough" && i < panels.length - 1 && (
+                  <div className={styles.flowTransition}>
+                    <svg viewBox="0 0 56 28" aria-hidden="true"><circle cx="4" cy="14" r="3" /><path d="M9 14H49m-5-5 5 5-5 5" /></svg>
+                    <span>{panel.transition ?? "Continue"}</span>
+                  </div>
+                )}
+              </li>
+            ))}
+          </ol>
+        </ScrollableScreens>
       </div>
     );
   }

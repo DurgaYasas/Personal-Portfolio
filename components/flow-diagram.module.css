@@ -1,14 +1,12 @@
 .diagram { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--surface); }
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px; border-bottom: 1px solid var(--line); }
-.hint { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--text-body); font-size: 12px; line-height: 1.7; }
-.hint svg { flex-shrink: 0; color: var(--accent-secondary); }
+.hint { margin: 0; color: var(--text-body); font-size: 12px; line-height: 1.7; }
 .legend { display: flex; flex-wrap: wrap; gap: 18px; list-style: none; padding: 0; margin: 0; color: var(--text-body); font-size: 11px; }
 .legend li { display: flex; align-items: center; gap: 7px; }
 .legend svg { color: #c4a5ff; }
 .actionKey, .terminalKey { width: 15px; height: 11px; border: 1px solid var(--accent-secondary); border-radius: 3px; background: var(--accent-soft); }
 .terminalKey { border-radius: 20px; background: #153050; }
-.scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-color: var(--muted) var(--surface-raised); }
-.scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.fitCanvas { display: block; width: 100%; height: auto; }
 .canvas { position: relative; isolation: isolate; background-image: radial-gradient(var(--line) 0.7px, transparent 0.7px); background-size: 20px 20px; }
 .stage { position: absolute; top: 20px; bottom: 20px; border: 1px solid #30374899; border-radius: 14px; background: #11141ee6; }
 .stage > p { display: flex; align-items: center; gap: 10px; margin: 0; padding: 18px 20px; color: var(--text-primary); font-size: 13px; font-weight: 650; }
