@@ -14,6 +14,7 @@ import { Footer } from "./footer";
 import { Navigation } from "./navigation";
 import { Reveal } from "./reveal";
 import { ScreenShowcase } from "./screen-showcase";
+import { FlowDiagram } from "./flow-diagram";
 import styles from "./case-study-article.module.css";
 
 const tableStyles = {
@@ -129,7 +130,9 @@ function ArticleBlocks({
                 {block.caption}
               </figcaption>
             )}
-            {block.image && block.presentation ? (
+            {block.diagram ? (
+              <FlowDiagram id={block.id} caption={block.caption ?? block.image?.alt ?? "User flow"} diagram={block.diagram} />
+            ) : block.image && block.presentation ? (
               <ScreenShowcase id={block.id} image={block.image} presentation={block.presentation} />
             ) : block.image ? (
               <Image

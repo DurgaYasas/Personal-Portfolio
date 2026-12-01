@@ -22,6 +22,28 @@ export type ScreenShowcasePresentation = {
   }[];
 };
 
+export type FlowDiagramPresentation = {
+  width: number;
+  height: number;
+  stages: { title: string; x: number; width: number }[];
+  nodes: {
+    id: string;
+    title: string;
+    kind: "action" | "decision" | "terminal";
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+  }[];
+  edges: {
+    from: string;
+    to: string;
+    points: [number, number][];
+    label?: "Yes" | "No";
+    labelPosition?: [number, number];
+  }[];
+};
+
 export type CompetitorAnalysisBlock = {
   type: "competitor-analysis";
   id: string;
@@ -124,6 +146,7 @@ export type ArticleBlock =
       image?: CaseStudyImage;
       showFullSizeLink?: boolean;
       presentation?: ScreenShowcasePresentation;
+      diagram?: FlowDiagramPresentation;
     }
   | {
       type: "table";

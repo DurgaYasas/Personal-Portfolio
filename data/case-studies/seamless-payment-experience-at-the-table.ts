@@ -1,5 +1,6 @@
 import type { SourceCaseStudy } from "./types";
 import { paymentScreenShowcases } from "./payment-screen-showcases";
+import { paymentFlowDiagrams } from "./payment-flow-diagrams";
 
 // Transcribed from the supplied Carbonmade HTML export. Preserve the source wording.
 // Research tables and wireframe boards were supplied separately.
@@ -263,6 +264,7 @@ export const seamlessPaymentExperience: SourceCaseStudy = {
         {
           type: "figure",
           id: "conductor-led-payment-flow",
+          diagram: paymentFlowDiagrams["conductor-led-payment-flow"],
           showFullSizeLink: true,
           image: {
             src: "/images/seamless-payment-experience-at-the-table/conductor-led-payment-flow.png",
@@ -281,6 +283,7 @@ export const seamlessPaymentExperience: SourceCaseStudy = {
         {
           type: "figure",
           id: "shared-payment-link-flow",
+          diagram: paymentFlowDiagrams["shared-payment-link-flow"],
           showFullSizeLink: true,
           image: {
             src: "/images/seamless-payment-experience-at-the-table/shared-payment-link-flow.png",
