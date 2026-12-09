@@ -302,6 +302,13 @@ export const seamlessPaymentExperience: SourceCaseStudy = {
       ],
     },
     {
+      id: "live-payment-prototypes",
+      title: "Live Prototypes",
+      blocks: [
+        { type: "payment-prototype", id: "table-payment-prototype" },
+      ],
+    },
+    {
       id: "wireframes-qr-scan",
       title: "Wireframes",
       blocks: [

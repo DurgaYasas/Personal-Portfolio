@@ -128,6 +128,7 @@ export type ArticleBlock =
   | DesignSystemBlock
   | UserJourneyBlock
   | UserFlowBlock
+  | { type: "payment-prototype"; id: string }
   | { type: "paragraph"; text: string; emphasis?: string[] }
   | { type: "list"; items: string[] }
   | {

@@ -15,6 +15,7 @@ import { Navigation } from "./navigation";
 import { Reveal } from "./reveal";
 import { ScreenShowcase } from "./screen-showcase";
 import { FlowDiagram } from "./flow-diagram";
+import { PaymentPrototype } from "./payment-prototype";
 import styles from "./case-study-article.module.css";
 
 const tableStyles = {
@@ -51,6 +52,8 @@ function ArticleBlocks({
   return blocks.map((block, index) => {
     const key = "id" in block ? block.id : `${block.type}-${index}`;
     switch (block.type) {
+      case "payment-prototype":
+        return <PaymentPrototype key={key} id={block.id} />;
       case "user-journey":
         return <UserJourney key={key} block={block} headingLevel={depth > 3 ? 4 : 3} />;
       case "user-flow":
