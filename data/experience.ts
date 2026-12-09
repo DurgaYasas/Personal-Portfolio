@@ -19,7 +19,7 @@ export type ExperienceCountry = {
 };
 
 // Country/project assignments use supplied career and case-study content only.
-// Kast's Singapore assignment, project names, and brand marks are owner-supplied.
+// KAST Finance's Singapore assignment, project details, and brand marks are owner-supplied.
 // USA projects still await confirmation.
 export const experienceCountries: ExperienceCountry[] = [
   {
@@ -58,11 +58,13 @@ export const experienceCountries: ExperienceCountry[] = [
     projects: [
       {
         id: "kast",
-        name: "Kast",
-        brand: "Kast",
+        name: "KAST Finance",
+        brand: "KAST Finance",
+        description:
+          "Worked as a freelance product designer and engaged in Design system developing, wireframing, design system creation and prototyping in both mobile and web applications.",
         logo: {
           src: "/images/logos/kast.png",
-          alt: "Kast",
+          alt: "KAST Finance",
           width: 1254,
           height: 1254,
         },
