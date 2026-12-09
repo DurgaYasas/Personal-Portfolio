@@ -292,11 +292,6 @@ export function CaseStudyArticle({
             Back to Portfolio
           </Link>
           <Reveal>
-            <div className={styles.tags}>
-              {article.tags.map((tag) => (
-                <span key={tag}>{tag}</span>
-              ))}
-            </div>
             <h1>{article.title}</h1>
             <p className={styles.subtitle}>{article.subtitle}</p>
             {(article.role || article.period) && (

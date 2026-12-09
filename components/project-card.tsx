@@ -39,11 +39,6 @@ export function ProjectCard({ project }: { project: Project }) {
           <ArrowUpRight size={28} />
         </h3>
         <p>{project.description}</p>
-        <div className="project-tags">
-          {project.tags.map((tag) => (
-            <span key={tag}>{tag}</span>
-          ))}
-        </div>
       </Link>
     </article>
   );

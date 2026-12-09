@@ -314,20 +314,6 @@ p {
   line-height: 1.8;
   margin-top: 10px;
 }
-.project-tags {
-  display: flex;
-  gap: 7px;
-  margin-top: 18px;
-  flex-wrap: wrap;
-}
-.project-tags > span {
-  padding: 6px 9px;
-  border: 1px solid var(--line);
-  border-radius: 30px;
-  font-size: 7px;
-  letter-spacing: 0.7px;
-  color: var(--muted);
-}
 
 /* Bespoke illustrative product surfaces. All displayed UI is sample content. */
 .workspace-visual {
@@ -1827,9 +1813,6 @@ a.contact-resume:hover { background: var(--action-hover); }
   }
   .project-link > p {
     font-size: 11px;
-  }
-  .project-tags {
-    margin-top: 13px;
   }
   .project-open {
     opacity: 1;

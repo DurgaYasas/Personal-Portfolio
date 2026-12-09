@@ -1,19 +1,6 @@
 .hero {
   padding-top: 38px;
 }
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-top: 53px;
-}
-.tags > span {
-  padding: 7px 12px;
-  border: 1px solid var(--line);
-  border-radius: 30px;
-  color: var(--ink-soft);
-  font-size: 10px;
-}
 .hero h1 {
   margin-top: 25px;
   max-width: 1000px;
@@ -504,14 +491,6 @@ h4.subheading {
 @media (max-width: 760px) {
   .hero {
     padding-top: 27px;
-  }
-  .tags {
-    margin-top: 34px;
-    gap: 7px;
-  }
-  .tags > span {
-    font-size: 9px;
-    padding: 6px 10px;
   }
   .hero h1 {
     margin-top: 20px;
