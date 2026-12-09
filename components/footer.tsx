@@ -25,12 +25,6 @@ export function Footer() {
   return (
     <footer id="contact" className="contact-section">
       <div className="container">
-        <div className="contact-top">
-          <span className="eyebrow">
-            <span className="status-dot" /> GOOD THINGS START WITH A
-            CONVERSATION
-          </span>
-        </div>
         <div className="contact-main">
           <h2>
             A complex challenge?
@@ -46,9 +40,6 @@ export function Footer() {
           >
             <ArrowUpRight strokeWidth={1.1} />
           </a>
-        </div>
-        <div className="contact-links">
-          <p>Thoughtful products start with thoughtful conversations.</p>
         </div>
         <div className="contact-details">
           <ul className="contact-methods" aria-label="Contact details">
