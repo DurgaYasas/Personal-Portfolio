@@ -33,10 +33,10 @@ export const experienceCountries: ExperienceCountry[] = [
     projects: [
       {
         id: "pickme-search",
-        name: "PickMe Search Revamp",
+        name: "PickMe",
         brand: "PickMe",
         description:
-          "Reimagining search & discovery for Sri Lanka's leading food and market delivery app.",
+          "As the lead product designer for the food experience in PickMe’s passenger app, I help define UX strategy for Sri Lanka’s leading super app. I drive the design process from usability research and wireframing to rapid, AI-assisted live prototyping and usability testing, turning user insights into clear design direction and informed product decisions.",
         href: "/work/pickme-search-revamp",
         logo: {
           src: "/images/logos/pickme.png",
