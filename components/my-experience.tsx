@@ -23,7 +23,7 @@ export function MyExperience() {
             Click or tap a hotspot to discover the projects.
           </p>
         </header>
-        <ExperienceMap countries={experienceCountries}>
+        <ExperienceMap countries={experienceCountries.filter((country) => !country.hidden)}>
           <ExperienceWorldMap />
         </ExperienceMap>
       </Reveal>

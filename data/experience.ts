@@ -15,12 +15,13 @@ export type ExperienceCountry = {
   longitude: number;
   latitude: number;
   labelPosition: "north" | "southWest" | "southEast";
+  hidden?: boolean;
   projects: ExperienceProject[];
 };
 
 // Country/project assignments use supplied career and case-study content only.
 // KAST Finance's Singapore assignment, project details, and brand marks are owner-supplied.
-// USA projects still await confirmation.
+// USA projects still await confirmation; its hotspot is temporarily hidden.
 export const experienceCountries: ExperienceCountry[] = [
   {
     id: "sri-lanka",
@@ -97,6 +98,7 @@ export const experienceCountries: ExperienceCountry[] = [
   },
   {
     id: "usa",
+    hidden: true,
     name: "United States",
     shortName: "USA",
     iso: "USA",

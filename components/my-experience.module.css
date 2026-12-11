@@ -69,19 +69,16 @@
   transition: fill 220ms, stroke 220ms;
 }
 .land path[data-map-country="LKA"],
-.land path[data-map-country="ARE"],
-.land path[data-map-country="USA"] {
+.land path[data-map-country="ARE"] {
   cursor: pointer;
 }
 .land path[data-map-country="LKA"]:hover,
-.land path[data-map-country="ARE"]:hover,
-.land path[data-map-country="USA"]:hover {
+.land path[data-map-country="ARE"]:hover {
   fill: var(--accent-soft);
   stroke: var(--accent-line);
 }
 .explorer[data-selected-country="sri-lanka"] path[data-map-country="LKA"],
-.explorer[data-selected-country="uae"] path[data-map-country="ARE"],
-.explorer[data-selected-country="usa"] path[data-map-country="USA"] {
+.explorer[data-selected-country="uae"] path[data-map-country="ARE"] {
   fill: var(--accent-soft);
   stroke: var(--accent-hover);
 }
