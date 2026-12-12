@@ -1,7 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
-import type { ReactNode } from "react";
+import { useInView, useReducedMotion } from "motion/react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 export function Reveal({
   children,
@@ -13,15 +13,36 @@ export function Reveal({
   delay?: number;
 }) {
   const reduced = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, {
+    once: true,
+    margin: "0px 0px -35px 0px",
+  });
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!inView || reduced || !element?.animate) return;
+
+    // Keep the HTML visible by default. The browser owns this temporary
+    // entrance effect, so content also stays readable without hydration.
+    const animation = element.animate(
+      [
+        { opacity: 0, transform: "translateY(22px)" },
+        { opacity: 1, transform: "translateY(0)" },
+      ],
+      {
+        duration: 650,
+        delay: delay * 1000,
+        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+        fill: "backwards",
+      },
+    );
+    return () => animation.cancel();
+  }, [inView, reduced, delay]);
+
   return (
-    <motion.div
-      className={className}
-      initial={reduced ? false : { opacity: 0, y: 22 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -35px 0px" }}
-      transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
-    >
+    <div ref={ref} className={className}>
       {children}
-    </motion.div>
+    </div>
   );
 }

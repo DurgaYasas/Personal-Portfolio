@@ -626,10 +626,6 @@ export const seamlessPaymentExperience: SourceCaseStudy = {
             height: 1194,
           },
         },
-        {
-          type: "paragraph",
-          text: "This is a little description underneath your image.",
-        },
       ],
     },
     {

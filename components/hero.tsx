@@ -58,7 +58,7 @@ export function Hero() {
             <BriefcaseBusiness size={15} aria-hidden="true" />
             View Case Studies
           </Link>
-          {profile.resumeUrl ? (
+          {profile.resumeUrl && (
             <a
               href={profile.resumeUrl}
               className={styles.secondaryAction}
@@ -67,23 +67,8 @@ export function Hero() {
               <FileDown size={15} aria-hidden="true" />
               Download Resume
             </a>
-          ) : (
-            <button
-              type="button"
-              className={styles.secondaryAction}
-              disabled
-              aria-describedby="resume-status"
-            >
-              <FileDown size={15} aria-hidden="true" />
-              Download Resume
-            </button>
           )}
         </div>
-        {!profile.resumeUrl && (
-          <p id="resume-status" className="sr-only">
-            Resume coming soon
-          </p>
-        )}
 
         <dl className={styles.metrics} aria-label="Experience at a glance">
           {profile.metrics.map(({ value, label }) => (

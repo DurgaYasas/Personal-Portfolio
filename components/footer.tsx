@@ -66,19 +66,11 @@ export function Footer() {
               );
             })}
           </ul>
-          {profile.resumeUrl ? (
+          {profile.resumeUrl && (
             <a href={profile.resumeUrl} className="contact-resume" download>
               <FileDown size={20} aria-hidden="true" />
               Download Resume
             </a>
-          ) : (
-            <>
-              <button type="button" className="contact-resume" disabled aria-describedby="contact-resume-status">
-                <FileDown size={20} aria-hidden="true" />
-                Download Resume
-              </button>
-              <p id="contact-resume-status" className="sr-only">Resume coming soon</p>
-            </>
           )}
         </div>
         <div className="footer-bottom">
