@@ -24,7 +24,7 @@ export function Hero() {
               alt={profile.portrait.alt}
               width={540}
               height={540}
-              sizes="(max-width: 640px) 176px, 224px"
+              sizes="(max-width: 380px) calc(100vw - 32px), (max-width: 392px) calc(100vw - 40px), (max-width: 640px) 352px, 448px"
               preload
             />
           ) : (

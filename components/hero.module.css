@@ -27,8 +27,9 @@
 }
 
 .portraitFrame {
-  width: 224px;
-  height: 224px;
+  width: 448px;
+  max-width: 100%;
+  aspect-ratio: 1;
   margin: 24px auto 0;
   overflow: hidden;
   border-radius: 50%;
@@ -219,8 +220,7 @@
     padding-bottom: 60px;
   }
   .portraitFrame {
-    width: 176px;
-    height: 176px;
+    width: 352px;
     margin-top: 20px;
   }
   .portraitPlaceholder {
