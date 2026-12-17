@@ -28,6 +28,7 @@ No environment variables, API keys, or external services are required. Do not ru
 - `app/page.tsx`: homepage section composition and featured work.
 - `app/work/[slug]/page.tsx`: statically generated case-study template and metadata.
 - `app/globals.css`: responsive visual system and illustrative product surfaces, alongside Tailwind.
+- `app/layout.tsx` sets shared Open Graph and X/Twitter preview metadata. It uses the same `dy` design as the browser icon, rendered as `public/social-preview.png` at 1200×630 for broad social platform support. Set `NEXT_PUBLIC_SITE_URL` to the production origin when Vercel's `VERCEL_PROJECT_PRODUCTION_URL` does not match the site's canonical domain; Vercel's deployment host variables and localhost are used as fallbacks.
 - `components/`: navigation, scroll reveals, cards, UI illustrations, and footer. Scroll reveals render visible HTML by default and add temporary browser entrance animations only after hydration and intersection; reduced motion skips the effect.
 - `components/project-thumbnail.tsx` and its CSS module: responsive image-only homepage thumbnails and hover/focus motion. Each project's `thumbnail` in `data/projects.ts` configures its artwork and presentation variant. The same image is reused in the article title cover.
 - `components/hero.tsx` and `components/hero.module.css`: the centered hero based on the supplied reference, using the shared dark theme.

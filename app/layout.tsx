@@ -3,13 +3,46 @@ import Script from "next/script";
 import "@fontsource-variable/manrope";
 import "./globals.css";
 
+const configuredSiteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  process.env.VERCEL_PROJECT_PRODUCTION_URL ??
+  process.env.VERCEL_URL;
+const siteUrl = configuredSiteUrl
+  ? configuredSiteUrl.startsWith("http")
+    ? configuredSiteUrl
+    : `https://${configuredSiteUrl}`
+  : "http://localhost:3000";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Durga Yasas — Senior Product Designer",
     template: "%s — Durga Yasas",
   },
   description:
     "Durga Yasas is a Senior Product Designer working across complex digital products, mobile applications, super apps, and SaaS experiences.",
+  openGraph: {
+    type: "website",
+    siteName: "Durga Yasas — Senior Product Designer",
+    title: "Durga Yasas — Senior Product Designer",
+    description:
+      "Product design portfolio of Durga Yasas, Senior Product Designer.",
+    images: [
+      {
+        url: "/social-preview.png",
+        width: 1200,
+        height: 630,
+        alt: "Durga Yasas portfolio icon: dy on a midnight background",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Durga Yasas — Senior Product Designer",
+    description:
+      "Product design portfolio of Durga Yasas, Senior Product Designer.",
+    images: ["/social-preview.png"],
+  },
 };
 
 export default function RootLayout({
